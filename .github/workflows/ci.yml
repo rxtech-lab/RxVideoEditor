@@ -10,8 +10,10 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-26
-    timeout-minutes: 30
+    # The tests export real movies, which hangs on GitHub's hosted Macs.
+    # Keep this workflow off pull_request: forks must not run code on our own Macs.
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: Test
