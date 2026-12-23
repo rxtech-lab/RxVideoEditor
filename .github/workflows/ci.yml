@@ -1,9 +1,9 @@
 name: CI
 
 on:
+  # Every branch, so a commit has its result before it reaches main.
   push:
-    branches: [main]
-  pull_request:
+    branches: ['**']
 
 permissions:
   contents: read
